@@ -143,91 +143,91 @@ policy_groups:
     hidden: false
 rules:
 - rule_set:
-    match: https://raw.githubusercontent.com/QDwbd/srule/refs/heads/main/ai.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AI/AI.list
     policy: AI
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaMax/ChinaMax.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaMax/ChinaMax_Domain.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax_Domain.list
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple_Domain.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple_Domain.list
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/AppleID/AppleID.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AppleID/AppleID.list
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Telegram/Telegram.list
     policy: Telegram
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Pixiv/Pixiv.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Pixiv/Pixiv.list
     policy: Pixiv
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/YouTube/YouTube.list
     policy: YouTube
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Netflix/Netflix.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Netflix/Netflix.list
     policy: Netflix
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Disney/Disney.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Disney/Disney.list
     policy: Disney
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/HBO/HBO.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/HBO/HBO.list
     policy: HBO
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/TikTok/TikTok.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/TikTok/TikTok.list
     policy: TikTok
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Spotify/Spotify.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Spotify/Spotify.list
     policy: Spotify
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/PayPal/PayPal.list
     policy: PayPal
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitter/Twitter.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Twitter/Twitter.list
     policy: Twitter
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Facebook/Facebook.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Facebook/Facebook.list
     policy: Facebook
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Amazon/Amazon.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Amazon/Amazon.list
     policy: Amazon
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Google/Google.list
     policy: 谷歌服务
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Sony/Sony.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Sony/Sony.list
     policy: 游戏平台
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Nintendo/Nintendo.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Nintendo/Nintendo.list
     policy: 游戏平台
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Epic/Epic.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Epic/Epic.list
     policy: 游戏平台
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Game/Game.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Game/Game.list
     policy: 游戏平台
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Microsoft/Microsoft.list
     policy: 微软服务
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/SteamCN/SteamCN.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/SteamCN/SteamCN.list
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Steam/Steam.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Steam/Steam.list
     policy: PROXY
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/GitHub/GitHub.list
     policy: PROXY
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Global/Global.list
     policy: PROXY
 - rule_set:
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Lan/Lan.list
     policy: DIRECT
 - ip_cidr:
     match: 192.168.0.0/16
