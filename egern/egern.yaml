@@ -142,6 +142,9 @@ policy_groups:
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko18.png
     hidden: false
 rules:
+- domain:
+    match: www.seagm.com
+    policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AI/AI.list
     policy: AI
@@ -153,13 +156,13 @@ rules:
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
-    policy: PROXY
+    policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple_Domain.list
-    policy: PROXY
+    policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AppleID/AppleID.list
-    policy: PROXY
+    policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Telegram/Telegram.list
     policy: Telegram
