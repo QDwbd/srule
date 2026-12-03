@@ -13,7 +13,7 @@ const isMedium=ctx.widgetFamily==='systemMedium';
 async function fetchRate(){
 try{
 const res=await ctx.http.get(
-'https://api.frankfurter.app/latest?from=USD&to=CNY,EUR,JPY,GBP,HKD,KRW,AUD,CAD,SGD,TRY',
+'https://api.frankfurter.dev/v1/latest?from=USD&to=CNY,EUR,JPY,GBP,HKD,KRW,AUD,CAD,SGD,TRY',
 {timeout:5000}
 );
 const data=JSON.parse(await res.text());
