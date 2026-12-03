@@ -144,7 +144,7 @@ policy_groups:
 rules:
 - domain_keyword:
     match: seagm
-    policy: DIRECT
+    policy: PROXY
 - domain_keyword:
     match: 18comic
     policy: PROXY
@@ -162,13 +162,13 @@ rules:
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
-    policy: DIRECT
+    policy: PROXY
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple_Domain.list
-    policy: DIRECT
+    policy: PROXY
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AppleID/AppleID.list
-    policy: DIRECT
+    policy: PROXY
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Telegram/Telegram.list
     policy: Telegram
