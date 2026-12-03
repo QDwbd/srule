@@ -28,12 +28,12 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide)
+- match: ^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(?:note\/guide\?|note\/detailfeed\/preload\?|guide\/user_banner)
   status_code: 200
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery)
+- match: ^https:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(?:v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery)
   status_code: 200
   headers:
     Content-Type: application/json
@@ -41,77 +41,91 @@ map_locals:
 scriptings:
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(v2\/note\/feed|v3\/note\/videofeed)\?
+    match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner|hot)_list
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(imagefeed|live_photo\/save)
+    match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(hint|trending)\?
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/(banner|hot)_list
+    match: ^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/notes\?
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system_service\/config\?
+    match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/config\?
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v10\/search\/notes\?
+    match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash_config
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/(note\/widgets|user\/followings\/followfeed)
+    match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/widgets
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/system_service\/splash_config
+    match: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/(imagefeed|live_photo\/save)
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/followfeed\?
+    match: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(followfeed|homefeed)\?
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/(hint|trending)\?
+    match: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/(v2\/note\/feed|v3\/note\/videofeed)\?
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\?
+    match: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/(v4\/note\/videofeed|v10\/note\/video\/save)\?
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
     body_required: true
 - http_response:
     name: rednote
-    match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v6\/homefeed\?
+    match: ^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/(v5\/note\/comment\/list|v3\/note\/comment\/sub_comments)\?
+    script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
+    max_size: -1
+    timeout: 60
+    body_required: true
+- http_response:
+    name: rednote
+    match: ^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/interaction\/comment\/video\/download\?
+    script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
+    max_size: -1
+    timeout: 60
+    body_required: true
+- http_response:
+    name: rednote
+    match: ^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\?
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/xhs.js
     max_size: -1
     timeout: 60
@@ -121,3 +135,11 @@ mitm:
     includes:
     - edith.xiaohongshu.com
     - www.xiaohongshu.com
+    - ci.xiaohongshu.com
+    - rec.xiaohongshu.com
+    - so.xiaohongshu.com
+    - edith.rnote.com
+    - www.rnote.com
+    - ci.rnote.com
+    - so.rnote.com
+    - rec.rnote.com
