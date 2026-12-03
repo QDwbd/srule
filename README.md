@@ -2,7 +2,7 @@
 
 个人代理配置库：Shadowrocket / Quantumult X / Egern 三端配置，外加自写规则与脚本。
 
-分流思路一句话：**国内直连，国外走代理**。规则全部来自自建规则库 [QDwbd/rules](https://github.com/QDwbd/rules)（80 个软件，每日维护），本仓库只做配置组装，不再从 blackmatrix7 拉规则。
+分流思路一句话：**国内直连，国外走代理**。规则全部来自自建规则库 [QDwbd/rules](https://github.com/QDwbd/rules)（80 个软件，每日维护）。
 
 > ⚠️ 本仓库只提供配置文件，不提供节点。你需要有自己的节点订阅才能使用。
 
