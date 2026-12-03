@@ -187,6 +187,8 @@ if (url.includes("/v3/note/videofeed?")) {
 if (url.includes("/v4/note/videofeed")) {
   let videoData = [];
   if (obj.data?.length > 0) {
+    // 本地补充：过滤广告（上游 2026-06-05 版已删）：只保留 note 类型且不带 ad 字段的条目
+    obj.data = obj.data.filter((item) => item?.model_type === "note" && !item.hasOwnProperty("ad"));
     for (let item of obj.data) {
       // 强制开启权限
       if (item?.media_save_config) {
