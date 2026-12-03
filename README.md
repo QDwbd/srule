@@ -1520,56 +1520,84 @@ final, proxy
 
 > Shadowrocket 支持在 [配置文件](#配置文件) 中编写本地节点，但该操作方式仅是为了兼容部分其他类型的配置文件，不能当作 Shadowrocket [添加节点](#添加节点) 的优先选择
 > 
-> **Shadowsocks类型**
-> > 
-> > 节点名称=ss,地址,端口,password=密码,其他参数(如method=aes-256-cfb,obfs=websocket,plugin=none)
-> 
-> **Vmess类型**
-> > 
-> > 节点名称=vmess,地址,端口,password=密码,其他参数(如alterId=0,method=auto,obfs=websocket,tfo=1)
-> 
-> **VLESS类型**
-> > 
-> > 节点名称=vless,地址,端口,password=密码,tls=true,其他参数(如obfs=websocket,peer=example.com)
-> 
-> **HTTP/HTTPS/Socks5/Socks5 Over TLS等类型**
-> > 
-> > 节点名称=http,地址,端口,用户,密码
-> > 节点名称=https,地址,端口,用户,密码
-> > 节点名称=socks5,地址,端口,用户,密码
-> > 节点名称=socks5-tls,地址,端口,用户,密码,skip-common-name-verify=true
-> 
-> **Trojan类型**
-> > 
-> > 节点名称=trojan,地址,端口,password=密码,其他参数(如allowInsecure=1,peer=example.com)
-> 
-> **Hysteria类型**
-> > 
-> > 节点名称=hysteria,地址,端口,auth=密码,obfsParam=混淆,protocol=协议,udp=1,其他参数(如peer=example.com,alpn=h2,upmbps=100,downmbps=100)
-> 
-> **Hysteria2类型**
-> > 
-> > 节点名称=hysteria2,地址,端口,auth=密码,obfsParam=混淆,udp=1,其他参数(如peer=example.com,alpn=h3)
-> 
-> **TUIC类型**
-> > 
-> > 节点名称=tuic,地址,端口,password=密码,udp=1,其他参数(如user=uuid值,peer=example.com,alpn=h2)
-> 
-> **Juicity类型**
-> > 
-> > 节点名称=juicity,地址,端口,password=密码,udp=1,其他参数(如user=uuid值,peer=example.com,alpn=h2)
-> 
-> **WireGuard类型**
-> > 
-> > 节点名称=wireguard,地址,端口,privateKey=私钥,publicKey=公钥,ip=子网IP,udp=1,其他参数(如dns=1.1.1.1,mtu=1350,keepalive=40,reserved=1/2/3)
-> 
-> **Snell v2 类型**
-> > 
-> > 节点名称=snell,地址,端口,password=密码,udp=1,其他参数(如obfs=http,obfs-host=example.com,obfs-uri=/abc)
+> 以下示例中的 example.com、example-password、123e4567-e89b-12d3-a456-426614174000 均为占位符，替换成自己的真实参数即可使用
 >
-> **其他协议类型**
+> **Shadowsocks类型**
 > >
-> > AnyTLS、Relay、SSH、Brook、Mieru、OpenConnect、TrustTunnel 及 Snell v1 / v3 的纯文本写法与上表类似（`节点名称=类型,地址,端口,…`），具体参数名以 App 内 首页 > 右上角 `➕` > 类型 中的提示为准；VLESS 的 reality / flow 等参数同理
+> > 示例-SS=ss,example.com,8388,password=example-password,method=aes-256-gcm
+>
+> **ShadowsocksR类型**
+> >
+> > 示例-SSR=shadowsocksr,example.com,8388,aes-256-cfb,"example-password",protocol=auth_aes128_md5,obfs=tls1.2_ticket_auth,obfs-param=example.com,udp=1
+>
+> **Vmess类型**
+> >
+> > 示例-Vmess=vmess,example.com,443,password=123e4567-e89b-12d3-a456-426614174000,method=auto,alterId=0,udp=1,tfo=1,tls=true,peer=example.com,obfs=websocket,obfs-host=example.com,path=/ws
+>
+> **VLESS类型**
+> >
+> > 示例-VLESS=vless,example.com,443,password=123e4567-e89b-12d3-a456-426614174000,tls=true,peer=example.com,obfs=websocket,obfs-host=example.com,path=/ws
+> > 示例-VLESS-REALITY=vless,example.com,443,password=123e4567-e89b-12d3-a456-426614174000,tls=true,peer=example.com,publicKey=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,shortId=0123456789abcdef,obfs=none
+> > 示例-VLESS-Vision=vless,example.com,443,password=123e4567-e89b-12d3-a456-426614174000,tls=true,peer=example.com,xtls=2,obfs=none
+>
+> **HTTP/HTTPS/Socks5/Socks5 Over TLS等类型**
+> >
+> > 示例-HTTP=http,example.com,8080,example-user,example-password
+> > 示例-HTTPS=https,example.com,8443,example-user,example-password
+> > 示例-Socks5=socks5,example.com,1080,example-user,example-password
+> > 示例-Socks5-TLS=socks5-tls,example.com,1080,example-user,example-password,skip-common-name-verify=true
+>
+> **Trojan类型**
+> >
+> > 示例-Trojan=trojan,example.com,443,password=example-password,udp=1,peer=example.com
+>
+> **Hysteria类型**
+> >
+> > 示例-Hysteria=hysteria,example.com,443,auth=example-password,obfsParam=example-obfs,protocol=udp,udp=1,peer=example.com,alpn=h2,upmbps=100,downmbps=100
+>
+> **Hysteria2类型**
+> >
+> > 示例-Hysteria2=hysteria2,example.com,443,auth=example-password,obfsParam=example-obfs,udp=1,peer=example.com,alpn=h3
+>
+> **TUIC类型**
+> >
+> > 示例-TUIC=tuic,example.com,443,password=example-password,udp=1,user=123e4567-e89b-12d3-a456-426614174000,peer=example.com,alpn=h2
+>
+> **Juicity类型**
+> >
+> > 示例-Juicity=juicity,example.com,443,password=example-password,udp=1,user=123e4567-e89b-12d3-a456-426614174000,peer=example.com,alpn=h2
+>
+> **AnyTLS类型**
+> >
+> > 示例-AnyTLS=anytls,example.com,443,password=example-password,udp=1,sni=example.com
+>
+> **WireGuard类型**
+> >
+> > 示例-WireGuard=wireguard,example.com,51820,privateKey=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=,publicKey=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=,ip=10.0.0.2/32,udp=1,dns=1.1.1.1,mtu=1350,keepalive=40,reserved=1/2/3
+>
+> **Snell 类型**
+> >
+> > 示例-Snell-v1=snell,example.com,8443,password=example-password,version=1,obfs=http,obfs-host=example.com,obfs-uri=/abc
+> > 示例-Snell-v2=snell,example.com,8443,password=example-password,version=2,obfs=http,obfs-host=example.com,obfs-uri=/abc
+> > 示例-Snell-v3=snell,example.com,8443,password=example-password,version=3,udp=1,obfs=http,obfs-host=example.com,obfs-uri=/abc
+> >
+> > Snell v1 / v2 不支持 UDP 转发，只有 v3 及以上可用 `udp=1`；`version` 默认为 2，可省略
+>
+> **Mieru类型**
+> >
+> > 示例-Mieru=mieru,example.com,8443,example-user,example-password,udp=1
+>
+> **SSH类型**
+> >
+> > 示例-SSH=ssh,example.com,22,example-user,example-password
+>
+> **TrustTunnel类型**
+> >
+> > 示例-TrustTunnel=trust-tunnel,example.com,443,password=example-password,sni=example.com
+>
+> **Relay / Brook / OpenConnect / HTTP2 类型**
+> >
+> > 手册未给出这四种类型的纯文本格式，请在 App 内添加：首页 > 右上角 `➕` > 类型中选择对应类型，按界面提示填写
 
 ------
 
