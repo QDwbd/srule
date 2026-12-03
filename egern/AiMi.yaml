@@ -142,12 +142,9 @@ policy_groups:
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko18.png
     hidden: false
 rules:
-- domain:
-    match: www.seagm.com
-    policy: DIRECT
 - domain_keyword:
     match: seagm
-    policy: PROXY
+    policy: DIRECT
 - domain_keyword:
     match: 18comic
     policy: PROXY
