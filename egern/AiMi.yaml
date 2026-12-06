@@ -197,6 +197,9 @@ rules:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/PayPal/PayPal.list
     policy: PayPal
 - rule_set:
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Binance/Binance.list
+    policy: PROXY
+- rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Twitter/Twitter.list
     policy: Twitter
 - rule_set:
