@@ -100,6 +100,13 @@ policy_groups:
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko4.png
     hidden: false
 - select:
+    name: Binance
+    policies:
+    - PROXY
+    flatten: true
+    icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko5.png
+    hidden: false
+- select:
     name: Twitter
     policies:
     - PROXY
@@ -140,6 +147,20 @@ policy_groups:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko18.png
+    hidden: false
+- select:
+    name: Steam
+    policies:
+    - PROXY
+    flatten: true
+    icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko8.png
+    hidden: false
+- select:
+    name: GitHub
+    policies:
+    - PROXY
+    flatten: true
+    icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko10.png
     hidden: false
 rules:
 - domain_keyword:
@@ -192,7 +213,7 @@ rules:
     policy: PayPal
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Binance/Binance.list
-    policy: PROXY
+    policy: Binance
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Twitter/Twitter.list
     policy: Twitter
@@ -225,10 +246,10 @@ rules:
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Steam/Steam.list
-    policy: PROXY
+    policy: Steam
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/GitHub/GitHub.list
-    policy: PROXY
+    policy: GitHub
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Global/Global.list
     policy: PROXY
