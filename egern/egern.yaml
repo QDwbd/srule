@@ -271,9 +271,6 @@ rules:
     match: 172.16.0.0/12
     policy: DIRECT
 - ip_cidr:
-    match: 192.168.0.0/16
-    policy: DIRECT
-- ip_cidr:
     match: 224.0.0.0/24
     policy: DIRECT
 - geoip:
