@@ -24,6 +24,12 @@ dns:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
         value: Global DNS
     - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
+        value: Global DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AppleID/AppleID.list
+        value: Global DNS
+    - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/SteamCN/SteamCN.list
         value: Global DNS
     - proxy_rule_set:
@@ -31,6 +37,12 @@ dns:
         value: Global DNS
     - domain_suffix:
         match: "cn"
+        value: Global DNS
+    - domain_suffix:
+        match: "id6.me"
+        value: Global DNS
+    - domain_suffix:
+        match: "icitymobile.mobi"
         value: Global DNS
     - domain_wildcard:
         match: "*"
@@ -192,6 +204,9 @@ policy_groups:
 rules:
 - domain_keyword:
     match: seagm
+    policy: DIRECT
+- domain:
+    match: captive.apple.com
     policy: DIRECT
 - domain_keyword:
     match: 18comic
