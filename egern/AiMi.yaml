@@ -257,6 +257,9 @@ rules:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/GitHub/GitHub.list
     policy: GitHub
 - rule_set:
+    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Misc/Misc.list
+    policy: PROXY
+- rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Global/Global.list
     policy: PROXY
 - rule_set:
