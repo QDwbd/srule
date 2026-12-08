@@ -16,10 +16,32 @@ dns:
       - https://dns.alidns.com/dns-query
       - 223.5.5.5
       - 119.29.29.29
+    Foreign DNS:
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
   forward:
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
+        value: Global DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/SteamCN/SteamCN.list
+        value: Global DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Lan/Lan.list
+        value: Global DNS
+    - domain_suffix:
+        match: "cn"
+        value: Global DNS
     - domain_wildcard:
         match: "*"
-        value: Global DNS
+        value: Foreign DNS
+  hosts:
+    dns.google:
+      - 8.8.8.8
+      - 8.8.4.4
+    cloudflare-dns.com:
+      - 104.16.249.249
+      - 104.16.248.249
   proxy_nameservers:
     - 223.5.5.5
     - 119.29.29.29
