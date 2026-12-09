@@ -148,7 +148,6 @@ policy_groups:
     name: Spotify
     policies:
     - PROXY
-    - DIRECT
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko3.png
     hidden: false
@@ -156,7 +155,6 @@ policy_groups:
     name: PayPal
     policies:
     - PROXY
-    - DIRECT
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko4.png
     hidden: false
@@ -185,7 +183,6 @@ policy_groups:
     name: Amazon
     policies:
     - PROXY
-    - DIRECT
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko9.png
     hidden: false
@@ -200,7 +197,6 @@ policy_groups:
     name: 游戏平台
     policies:
     - PROXY
-    - DIRECT
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko16.png
     hidden: false
@@ -208,7 +204,6 @@ policy_groups:
     name: 微软服务
     policies:
     - PROXY
-    - DIRECT
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko18.png
     hidden: false
