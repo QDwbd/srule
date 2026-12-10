@@ -25,11 +25,16 @@ dns:
     Foreign DNS:
       - https://dns.google/dns-query
       - https://cloudflare-dns.com/dns-query
-      - quic://dns.adguard-dns.com
   forward:
     - domain_regex:
         match: "^ad\\..*|^ads\\..*"
         value: reject
+    - domain_keyword:
+        match: seagm
+        value: Global DNS
+    - domain:
+        match: captive.apple.com
+        value: Global DNS
     - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
         value: Global DNS
@@ -44,7 +49,7 @@ dns:
         value: Global DNS
     - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Lan/Lan.list
-        value: Global DNS
+        value: system
     - domain_suffix:
         match: "cn"
         value: Global DNS
@@ -70,9 +75,6 @@ dns:
     doh.pub:
       - 1.12.12.12
       - 120.53.53.53
-    dns.adguard-dns.com:
-      - 94.140.14.14
-      - 94.140.15.15
   proxy_nameservers:
     - 223.5.5.5
     - 119.29.29.29
