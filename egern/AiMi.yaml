@@ -2,8 +2,6 @@ ipv6: false
 socks_port: 3090
 allow_external_connections: false
 vif_only: false
-geoip_db_url: https://github.com/xream/geoip/releases/latest/download/ipinfo.country.mmdb
-asn_db_url: https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-ASN.mmdb
 proxy_latency_test_url: http://www.gstatic.com/generate_204
 direct_latency_test_url: http://wifi.vivo.com.cn/generate_204
 close_connections_on_policy_change: true
@@ -34,9 +32,6 @@ dns:
       - https://dns.alidns.com/dns-query
       - 223.5.5.5
       - 119.29.29.29
-    Foreign DNS:
-      - https://dns.google/dns-query
-      - https://cloudflare-dns.com/dns-query
   forward:
     - domain_regex:
         match: "^ad\\..*|^ads\\..*"
@@ -72,12 +67,6 @@ dns:
         match: "*"
         value: Global DNS
   hosts:
-    dns.google:
-      - 8.8.8.8
-      - 8.8.4.4
-    cloudflare-dns.com:
-      - 104.16.249.249
-      - 104.16.248.249
     dns.alidns.com:
       - 223.5.5.5
       - 223.6.6.6
