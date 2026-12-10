@@ -54,9 +54,6 @@ dns:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
         value: Global DNS
     - proxy_rule_set:
-        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AppleID/AppleID.list
-        value: Global DNS
-    - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/SteamCN/SteamCN.list
         value: Global DNS
     - proxy_rule_set:
@@ -256,9 +253,6 @@ rules:
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
-    policy: DIRECT
-- rule_set:
-    match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AppleID/AppleID.list
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Telegram/Telegram.list
