@@ -21,7 +21,7 @@ real_ip_domains:
   - "*.msftncsi.com"
 hijack_dns:
   - '*'
-default_proxy_group: PROXY
+default_proxy_group: DIRECT
 compat_route: true
 dns:
   bootstrap:
@@ -356,7 +356,7 @@ rules:
     no_resolve: false
     disabled: false
 - default:
-    policy: PROXY
+    policy: DIRECT
 url_rewrites:
 - match: "(.*google)\\.cn(.*)"
   location: $1.com$2
