@@ -60,9 +60,6 @@ dns:
     - domain_suffix:
         match: "id6.me"
         value: Global DNS
-    - domain_suffix:
-        match: "icitymobile.mobi"
-        value: Global DNS
     - domain_wildcard:
         match: "*"
         value: Global DNS
