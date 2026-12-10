@@ -73,7 +73,7 @@ dns:
         value: Global DNS
     - domain_wildcard:
         match: "*"
-        value: Foreign DNS
+        value: Global DNS
   hosts:
     dns.google:
       - 8.8.8.8
@@ -347,11 +347,6 @@ rules:
 - ip_cidr:
     match: 224.0.0.0/24
     policy: DIRECT
-- geoip:
-    match: CN
-    policy: DIRECT
-    no_resolve: false
-    disabled: false
 - default:
     policy: DIRECT
 url_rewrites:
