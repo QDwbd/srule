@@ -1,3 +1,6 @@
+auto_update:
+  url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/AiMi.yaml
+  interval: 86400
 ipv6: false
 socks_port: 3090
 allow_external_connections: false
@@ -5,15 +8,27 @@ vif_only: false
 geoip_db_url: https://github.com/xream/geoip/releases/latest/download/ipinfo.country.mmdb
 asn_db_url: https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-ASN.mmdb
 proxy_latency_test_url: http://www.gstatic.com/generate_204
+direct_latency_test_url: http://wifi.vivo.com.cn/generate_204
 close_connections_on_policy_change: true
+bypass_tunnel_proxy:
+  - "*.local"
+  - "*.lan"
+  - 192.168.0.0/16
+  - 10.0.0.0/8
+  - 172.16.0.0/12
 real_ip_domains:
+  - "*.lan"
+  - "*.local"
   - "*.push.apple.com"
   - "*.msftconnecttest.com"
   - "*.msftncsi.com"
+hijack_dns:
+  - '*'
 default_proxy_group: PROXY
 compat_route: true
 dns:
   bootstrap:
+    - system
     - 223.5.5.5
     - 119.29.29.29
   upstreams:
@@ -346,12 +361,18 @@ rules:
 - default:
     policy: PROXY
 url_rewrites:
-- match: ^https?://(www\.)?(g|google)\.cn
-  location: https://www.google.com
+- match: "(.*google)\\.cn(.*)"
+  location: $1.com$2
+  status_code: 307
+- match: "^https?://(www\\.)?g\\.cn(.*)"
+  location: "https://www.google.com$2"
+  status_code: 307
 scriptings:
 - generic:
     name: 汇率
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/huilv.js
+    timeout: 20
+    update_interval: 86400
 mitm:
   ca_p12: egern.p12
   ca_passphrase: egern
