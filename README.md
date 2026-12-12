@@ -58,7 +58,7 @@
 2. 粘贴 `egern.yaml` 或 `AiMi.yaml` 的链接 → 导入。
 3. 回首页添加节点订阅，选一个节点开启。
 
-> `egern.yaml` 与 `AiMi.yaml` 的区别见 [Egern 一节](#egernegernyaml-与-aimiyaml)。简单说：AiMi 版多了漫画站分流与广告拦截，少了节点信息与解锁检测两个小组件。
+> `egern.yaml` 与 `AiMi.yaml` 的区别见 [Egern 一节](#egernegernyaml-与-aimiyaml)。简单说：AiMi 版少了节点信息与解锁检测两个小组件和位置模拟模块，其余相同。
 
 ## 准备工作：节点与证书
 
@@ -106,8 +106,8 @@ srule/
 ├── qx/
 │   └── qx.conf               Quantumult X 配置（129 行）
 └── egern/
-    ├── egern.yaml            Egern 配置（标准版，308 行）
-    ├── AiMi.yaml             Egern 配置（AiMi 版，299 行）
+    ├── egern.yaml            Egern 配置（标准版，380 行）
+    ├── AiMi.yaml             Egern 配置（AiMi 版，361 行）
     ├── xhs.js                小红书去广告脚本（Egern / Surge / Shadowrocket 通用）
     ├── xhs.sgmodule          小红书去广告模块（Egern 用）
     ├── huilv.js              汇率小组件脚本
@@ -341,15 +341,15 @@ final, proxy
 
 | | egern.yaml（标准版） | AiMi.yaml（AiMi 版） |
 | --- | --- | --- |
-| 策略组 | 17 个（PROXY + 16 个服务组） | 相同 |
-| 规则 | 29 条 rule_set | 多 2 条：`18comic` 关键词走代理 + `manhua.list` 拦截 |
+| 策略组 | 20 个（PROXY + 19 个服务组） | 相同 |
+| 规则 | 28 条 rule_set | 相同 |
 | 小组件 | 汇率、节点信息、解锁检测 | 只有汇率 |
-| 模块 | 8 个（含 wloc，已禁用） | 7 个（无 wloc） |
-| 适合 | 想看节点信息、解锁检测的人 | 主要看漫画、追求简洁的人 |
+| 模块 | 9 个（含 wloc，已禁用） | 8 个（无 wloc） |
+| 适合 | 想看节点信息、解锁检测的人 | 追求简洁的人 |
 
 ### 策略组
 
-`PROXY` 是外部策略组（即你的订阅节点），其余 16 个是 `select` 类型，每组默认只含 `PROXY` 一个选项（即跟随订阅节点），可在界面上手动切换：Telegram、AI、Pixiv、YouTube、Netflix、Disney、HBO、TikTok、Spotify、PayPal、Twitter、Facebook、Amazon、谷歌服务、游戏平台、微软服务。分组图标来自 LovedGM 的 Quantumult X 图标库。
+`PROXY` 是外部策略组（即你的订阅节点），其余 19 个是 `select` 类型，每组默认只含 `PROXY` 一个选项（即跟随订阅节点），可在界面上手动切换：Telegram、AI、Pixiv、YouTube、Netflix、Disney、HBO、TikTok、Spotify、PayPal、Twitter、Facebook、Amazon、谷歌服务、游戏平台、微软服务、Steam、GitHub。YouTube、TikTok 两组设了 `block_quic: true`，强制走 TCP、不用 QUIC。分组图标来自 LovedGM 的 Quantumult X 图标库。
 
 ### 规则
 
@@ -378,6 +378,7 @@ final, proxy
 | 节日倒计时 | 启用 | 本仓库 `egern/tc.sgmodule`，见下文 |
 | Net Speed | 启用 | 网速面板（GetSomeCats） |
 | Sub-Store | 启用 | 订阅管理与转换（QingRex/LoonKissSurge） |
+| YouTube 去广告 | 启用 | app2smile 的 youtube.sgmodule |
 | 位置模拟（wloc） | **禁用** | Yu9191 的 wloc，默认关闭；开启后会把定位模拟到东京（经度 139.764720，纬度 35.672013），需要改坐标时在模块参数里改 |
 
 ### 内置证书
@@ -388,7 +389,7 @@ final, proxy
 
 ### manhua.list：漫画广告拦截
 
-8 条 `DOMAIN-SUFFIX` 广告域名（如 `pubadx.one`、`pubfuture-ad.com` 等），在 `s.conf`、QX、`AiMi.yaml` 里以 `REJECT` 引用。作用是屏蔽漫画站的广告请求，不是漫画站本身的分流（漫画站域名走代理，见 `18comic` 规则）。
+8 条 `DOMAIN-SUFFIX` 广告域名（如 `pubadx.one`、`pubfuture-ad.com` 等），在 `s.conf`、QX 与两份 Egern 配置里以 `REJECT` 引用。作用是屏蔽漫画站的广告请求，不是漫画站本身的分流（漫画站域名走代理，见 `18comic` 规则）。
 
 ### 小红书去广告：xhs.js / xhs.module / xhs.sgmodule
 

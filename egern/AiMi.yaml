@@ -1,4 +1,5 @@
 ipv6: false
+http_port: 3080
 socks_port: 3090
 allow_external_connections: false
 vif_only: false
@@ -20,6 +21,7 @@ real_ip_domains:
   - "*.msftncsi.com"
 hijack_dns:
   - '*'
+default_subscription_group: PROXY
 default_proxy_group: PROXY
 compat_route: true
 dns:
@@ -72,8 +74,7 @@ dns:
       - 1.12.12.12
       - 120.53.53.53
   proxy_nameservers:
-    - 223.5.5.5
-    - 119.29.29.29
+    - Global DNS
   block_ips:
     - 0.0.0.0
     - 127.0.0.1
@@ -85,140 +86,122 @@ policy_groups:
     name: PROXY
     type: select
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko21.png
-    hidden: false
 - select:
     name: Telegram
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko1.png
-    hidden: false
 - select:
     name: AI
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko32.png
-    hidden: false
 - select:
     name: Pixiv
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko22.png
-    hidden: false
 - select:
     name: YouTube
     policies:
     - PROXY
     flatten: true
+    block_quic: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko31.png
-    hidden: false
 - select:
     name: Netflix
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko30.png
-    hidden: false
 - select:
     name: Disney
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko29.png
-    hidden: false
 - select:
     name: HBO
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko28.png
-    hidden: false
 - select:
     name: TikTok
     policies:
     - PROXY
     flatten: true
+    block_quic: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko2.png
-    hidden: false
 - select:
     name: Spotify
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko3.png
-    hidden: false
 - select:
     name: PayPal
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko4.png
-    hidden: false
 - select:
     name: Binance
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko5.png
-    hidden: false
 - select:
     name: Twitter
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko7.png
-    hidden: false
 - select:
     name: Facebook
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko6.png
-    hidden: false
 - select:
     name: Amazon
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko9.png
-    hidden: false
 - select:
     name: 谷歌服务
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko11.png
-    hidden: false
 - select:
     name: 游戏平台
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko16.png
-    hidden: false
 - select:
     name: 微软服务
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko18.png
-    hidden: false
 - select:
     name: Steam
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko8.png
-    hidden: false
 - select:
     name: GitHub
     policies:
     - PROXY
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko10.png
-    hidden: false
 rules:
 - domain_keyword:
     match: seagm
@@ -332,7 +315,6 @@ rules:
     match: CN
     policy: DIRECT
     no_resolve: false
-    disabled: false
 - default:
     policy: PROXY
 url_rewrites:
