@@ -102,7 +102,6 @@ srule/
 ├── s.conf                    Shadowrocket 配置（精简版，83 行）
 ├── rg.conf                   Shadowrocket 配置（完整版，233 行，带中文注释）
 ├── xhs.module                小红书去广告模块（Surge / Shadowrocket 用）
-├── ai.list                   历史遗留的 AI 规则（见下文，不再被任何配置引用）
 ├── manhua.list               漫画站广告域名（REJECT 用）
 ├── qx/
 │   └── qx.conf               Quantumult X 配置（129 行）
@@ -390,10 +389,6 @@ final, proxy
 ### manhua.list：漫画广告拦截
 
 8 条 `DOMAIN-SUFFIX` 广告域名（如 `pubadx.one`、`pubfuture-ad.com` 等），在 `s.conf`、QX、`AiMi.yaml` 里以 `REJECT` 引用。作用是屏蔽漫画站的广告请求，不是漫画站本身的分流（漫画站域名走代理，见 `18comic` 规则）。
-
-### ai.list：历史遗留文件
-
-74 行 AI 相关域名，曾是本仓库自写的 AI 分流列表。**现在已不再被任何配置引用**——AI 规则统一改由 `QDwbd/rules` 的 `AI.list` 提供。文件暂时保留，仅作备份与对照，不要手动引用它。
 
 ### 小红书去广告：xhs.js / xhs.module / xhs.sgmodule
 
