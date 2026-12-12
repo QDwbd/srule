@@ -106,8 +106,8 @@ srule/
 ├── qx/
 │   └── qx.conf               Quantumult X 配置（129 行）
 └── egern/
-    ├── egern.yaml            Egern 配置（标准版，380 行）
-    ├── AiMi.yaml             Egern 配置（AiMi 版，361 行）
+    ├── egern.yaml            Egern 配置（标准版，378 行）
+    ├── AiMi.yaml             Egern 配置（AiMi 版，359 行）
     ├── xhs.js                小红书去广告脚本（Egern / Surge / Shadowrocket 通用）
     ├── xhs.sgmodule          小红书去广告模块（Egern 用）
     ├── huilv.js              汇率小组件脚本
@@ -349,7 +349,7 @@ final, proxy
 
 ### 策略组
 
-`PROXY` 是外部策略组（即你的订阅节点），其余 19 个是 `select` 类型，每组默认只含 `PROXY` 一个选项（即跟随订阅节点），可在界面上手动切换：Telegram、AI、Pixiv、YouTube、Netflix、Disney、HBO、TikTok、Spotify、PayPal、Twitter、Facebook、Amazon、谷歌服务、游戏平台、微软服务、Steam、GitHub。YouTube、TikTok 两组设了 `block_quic: true`，强制走 TCP、不用 QUIC。分组图标来自 LovedGM 的 Quantumult X 图标库。
+`PROXY` 是外部策略组（即你的订阅节点），其余 19 个是 `select` 类型，每组默认只含 `PROXY` 一个选项（即跟随订阅节点），可在界面上手动切换：Telegram、AI、Pixiv、YouTube、Netflix、Disney、HBO、TikTok、Spotify、PayPal、Twitter、Facebook、Amazon、谷歌服务、游戏平台、微软服务、Steam、GitHub。分组图标来自 LovedGM 的 Quantumult X 图标库。
 
 ### 规则
 

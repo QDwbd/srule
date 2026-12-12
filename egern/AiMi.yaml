@@ -109,7 +109,6 @@ policy_groups:
     policies:
     - PROXY
     flatten: true
-    block_quic: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko31.png
 - select:
     name: Netflix
@@ -134,7 +133,6 @@ policy_groups:
     policies:
     - PROXY
     flatten: true
-    block_quic: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko2.png
 - select:
     name: Spotify
