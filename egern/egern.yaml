@@ -214,6 +214,9 @@ rules:
     match: https://raw.githubusercontent.com/QDwbd/srule/main/manhua.list
     policy: REJECT
 - rule_set:
+    match: https://raw.githubusercontent.com/QDwbd/srule/main/hongguo.list
+    policy: REJECT
+- rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/AI/AI.list
     policy: AI
 - rule_set:
