@@ -26,43 +26,16 @@ default_proxy_group: PROXY
 compat_route: true
 dns:
   bootstrap:
-    - system
     - 223.5.5.5
     - 119.29.29.29
   upstreams:
     Global DNS:
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
-      - 223.5.5.5
-      - 119.29.29.29
   forward:
     - domain_regex:
         match: "^ad\\..*|^ads\\..*"
         value: reject
-    - domain_keyword:
-        match: seagm
-        value: Global DNS
-    - domain:
-        match: captive.apple.com
-        value: Global DNS
-    - proxy_rule_set:
-        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
-        value: Global DNS
-    - proxy_rule_set:
-        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
-        value: Global DNS
-    - proxy_rule_set:
-        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/SteamCN/SteamCN.list
-        value: Global DNS
-    - proxy_rule_set:
-        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Lan/Lan.list
-        value: system
-    - domain_suffix:
-        match: "cn"
-        value: Global DNS
-    - domain_suffix:
-        match: "id6.me"
-        value: Global DNS
     - domain_wildcard:
         match: "*"
         value: Global DNS
@@ -75,12 +48,6 @@ dns:
       - 120.53.53.53
   proxy_nameservers:
     - Global DNS
-  block_ips:
-    - 0.0.0.0
-    - 127.0.0.1
-    - 10.0.0.0/8
-    - "::1"
-  public_ip_lookup_url: https://ifconfig.me/ip
 policy_groups:
 - external:
     name: PROXY
