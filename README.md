@@ -134,7 +134,6 @@ srule/
 | Lan | 内网主机名（`corp` / `home` / `internal` / `intranet` / `lan` / `local` / `localhost`） |
 | 内网 IP 段 | `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`127.0.0.0/8` 等 |
 | GEOIP CN | 解析出的 IP 归属地为中国 |
-| seagm | `DOMAIN-KEYWORD,seagm` 单独直连 |
 | 银行与系统域名 | `skip-proxy` 里还强制直连 `*.ccb.com`、`*.abchina.com.cn`、`*.psbc.com`、`captive.apple.com`、`www.baidu.com` 等（Shadowrocket `[General]`） |
 
 ### 走代理（PROXY）
@@ -152,7 +151,7 @@ srule/
 ### 规则匹配顺序（从上到下，先匹配先生效）
 
 ```
-seagm（直连）→ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi）
+AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi）
 → ChinaMax（直连）→ Apple / AppleID（直连）
 → 各服务独立分组（Telegram / Pixiv / YouTube / Netflix / Disney+ / HBO / TikTok / Spotify / PayPal / Twitter / Facebook / Amazon / 谷歌服务 / 游戏平台 / 微软服务）
 → SteamCN（直连）→ Steam / GitHub / Global（代理）
@@ -222,7 +221,7 @@ seagm（直连）→ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi
 
 ### [Rule] 规则
 
-按 [分流策略总览](#分流策略总览)里的顺序排列，全部引用远程规则集（`RULE-SET` / `DOMAIN-SET`，地址见 `QDwbd/rules` 仓库），本地只写了三条：`DOMAIN-KEYWORD,seagm,DIRECT`、`DOMAIN-KEYWORD,18comic,PROXY`（仅 s.conf）、`GEOIP,CN,DIRECT`，最后 `FINAL,PROXY` 兜底。
+按 [分流策略总览](#分流策略总览)里的顺序排列，全部引用远程规则集（`RULE-SET` / `DOMAIN-SET`，地址见 `QDwbd/rules` 仓库），本地只写了两条：`DOMAIN-KEYWORD,18comic,PROXY`（仅 s.conf）、`GEOIP,CN,DIRECT`，最后 `FINAL,PROXY` 兜底。
 
 规则类型说明（`rg.conf` 里有逐条注释，这里只列本配置实际用到的）：
 
@@ -273,7 +272,6 @@ seagm（直连）→ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi
 ### [filter_local] 本地分流（在远程规则之前生效）
 
 ```
-host-keyword, seagm, direct
 host, ad.12306.cn, direct
 host, sdkapp.uve.weibo.com, direct
 host-keyword, github, proxy
