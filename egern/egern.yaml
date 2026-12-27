@@ -44,6 +44,9 @@ dns:
     - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
         value: Direct DNS
+    - domain_suffix:
+        match: apple
+        value: Direct DNS
     - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/SteamCN/SteamCN.list
         value: Direct DNS
@@ -205,6 +208,9 @@ rules:
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
+    policy: DIRECT
+- domain_suffix:
+    match: apple
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Telegram/Telegram.list
