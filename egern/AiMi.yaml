@@ -173,9 +173,6 @@ policy_groups:
     flatten: true
     icon: https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/Nezuko/Nezuko10.png
 rules:
-- domain_keyword:
-    match: seagm
-    policy: DIRECT
 - domain:
     match: captive.apple.com
     policy: DIRECT
