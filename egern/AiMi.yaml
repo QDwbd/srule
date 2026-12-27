@@ -5,7 +5,6 @@ allow_external_connections: false
 vif_only: false
 geoip_db_url: https://github.com/xream/geoip/releases/latest/download/ipinfo.country.mmdb
 proxy_latency_test_url: http://www.gstatic.com/generate_204
-direct_latency_test_url: http://wifi.vivo.com.cn/generate_204
 close_connections_on_policy_change: true
 bypass_tunnel_proxy:
   - "*.local"
@@ -26,17 +25,33 @@ default_proxy_group: PROXY
 compat_route: true
 dns:
   bootstrap:
-    - system
+    - 223.5.5.5
+    - 119.29.29.29
   upstreams:
     Global DNS:
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
+    Direct DNS:
+      - 223.5.5.5
+      - 119.29.29.29
   forward:
     - domain_regex:
         match: "^ad\\..*|^ads\\..*"
         value: reject
     - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
+        value: Direct DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/Apple/Apple.list
+        value: Direct DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/SteamCN/SteamCN.list
+        value: Direct DNS
+    - domain_suffix:
+        match: lan
+        value: system
+    - domain_suffix:
+        match: local
         value: system
     - domain_wildcard:
         match: "*"
