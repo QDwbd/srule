@@ -38,9 +38,6 @@ dns:
     - proxy_rule_set:
         match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
         value: system
-    - domain_suffix:
-        match: cn
-        value: system
     - domain_wildcard:
         match: "*"
         value: Global DNS
