@@ -26,8 +26,7 @@ default_proxy_group: PROXY
 compat_route: true
 dns:
   bootstrap:
-    - 223.5.5.5
-    - 119.29.29.29
+    - system
   upstreams:
     Global DNS:
       - https://doh.pub/dns-query
@@ -36,18 +35,15 @@ dns:
     - domain_regex:
         match: "^ad\\..*|^ads\\..*"
         value: reject
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/QDwbd/rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list
+        value: system
+    - domain_suffix:
+        match: cn
+        value: system
     - domain_wildcard:
         match: "*"
         value: Global DNS
-  hosts:
-    dns.alidns.com:
-      - 223.5.5.5
-      - 223.6.6.6
-    doh.pub:
-      - 1.12.12.12
-      - 120.53.53.53
-  proxy_nameservers:
-    - Global DNS
 policy_groups:
 - external:
     name: PROXY
