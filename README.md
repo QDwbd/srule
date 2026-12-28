@@ -324,7 +324,7 @@ final, proxy
 - `udp_drop_list = 443, STUN, QUIC`：丢弃 443 端口的 UDP 流量（含 QUIC / STUN），强制回退 HTTP/2，解决部分网络下视频卡顿、加载慢的问题。
 - `excluded_routes`：排除组播与部分游戏服务器 IP，不走代理。
 - `dns_exclusion_list`：`*.10099.com.cn`、`*.cmpassport.com` 等运营商域名不走代理 DNS。
-- DNS：`223.5.5.5`、`119.29.29.29`、`114.114.114.114`；`*.icloud.com`、`*.tencent.com`、`*.weixin.com` 强制走 `119.29.29.29`；`no-ipv6` 关闭 IPv6。
+- DNS：全局 DoH 用 Google，`*.cn` 域名用腾讯 doh.pub；苹果、腾讯、完美世界等域名强制走 `119.29.29.29`；DoH 域名本身用 `address` 写死 IP 防劫持；`no-system` 不用系统 DNS，`no-ipv6` 关闭 IPv6。
 - `profile_img_url`：配置文件头像（GitHub 标志）。
 - `resource_parser_url`：资源解析器（KOP-XIAO 的 `resource-parser.js`），用于解析订阅与规则。
 
