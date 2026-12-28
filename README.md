@@ -99,7 +99,7 @@ Egern 配置内置了 CA 证书（`ca_p12: egern.p12`，密码 `egern`），导�
 ```
 srule/
 ├── README.md                 本文件
-├── s.conf                    Shadowrocket 配置（精简版，83 行）
+├── s.conf                    Shadowrocket 配置（精简版，91 行）
 ├── rg.conf                   Shadowrocket 配置（完整版，309 行，带中文注释）
 ├── xhs.module                小红书去广告模块（Surge / Shadowrocket 用）
 ├── manhua.list               漫画站广告域名（REJECT 用）
@@ -170,12 +170,12 @@ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi）
 
 | | s.conf（精简版） | rg.conf（完整版） |
 | --- | --- | --- |
-| 行数 | 83 行 | 309 行 |
+| 行数 | 91 行 | 309 行 |
 | 注释 | 无 | `[Proxy Group]` 与 `[Rule]` 有完整中文注释，适合学习 |
-| 策略组 | 16 个（含 Pixiv） | 15 个（**没有 Pixiv**） |
-| 规则集 | 28 条 RULE-SET | 27 条 RULE-SET（**没有 Pixiv**） |
+| 策略组 | 19 个（含 Pixiv） | 18 个（**没有 Pixiv**） |
+| 规则集 | 29 条 RULE-SET | 26 条 RULE-SET（**没有 Pixiv、漫画、红果**） |
 | 漫画广告拦截 | 有（`manhua.list` → REJECT，`18comic` 域名走代理） | 没有 |
-| URL 重写 | 一条合并正则 | 一条合并正则，跳转保路径 |
+| URL 重写 | 一条合并正则，跳转保路径 | 一条合并正则，跳转保路径 |
 | MITM 主机名 | `*.google.cn,*.g.cn` | `*.google.cn` |
 
 > 也就是说 `rg.conf` 并不是 `s.conf` 的超集：它多了注释，少了 Pixiv 分组/规则和漫画拦截。**用 Pixiv 或要拦截漫画广告的选 `s.conf`；想看懂配置、逐行学习规则写法的选 `rg.conf`。**
@@ -237,7 +237,7 @@ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi）
 
 - `g.cn` / `google.cn` → 302 跳转到 `https://www.google.com`（国内版 Google 域名经常被干扰，直接跳国际版）。
 - MITM 主机名只写了 `*.google.cn,*.g.cn`（`rg.conf` 只有 `*.google.cn`），即只对这两个域名解密，其他重写/脚本功能由模块提供。
-- `rg.conf` 的 `[General]` 里启用了 `block-quic = all-proxy`：只屏蔽走代理的 QUIC（HTTP/3），强制回退 HTTP/2，直连 QUIC 不受影响。不想要就改成 `always-allow`。规则区还留了一条注释掉的旧写法（`AND,((PROTOCOL,UDP),(DST-PORT,443)),REJECT-NO-DROP`），它会连直连 UDP 443 一起屏蔽，不要和 `block-quic` 同时启用。
+- `s.conf` 与 `rg.conf` 的 `[General]` 里都启用了 `block-quic = all-proxy`：只屏蔽走代理的 QUIC（HTTP/3），强制回退 HTTP/2，直连 QUIC 不受影响。不想要就改成 `always-allow`。规则区还留了一条注释掉的旧写法（`AND,((PROTOCOL,UDP),(DST-PORT,443)),REJECT-NO-DROP`），它会连直连 UDP 443 一起屏蔽，不要和 `block-quic` 同时启用。
 
 ### 日常操作
 
@@ -462,7 +462,7 @@ final, proxy
 ### 节点延迟很高 / 视频卡顿
 
 - 换节点，或在策略组里给对应服务单独指定节点。
-- QX 默认丢弃 443 端口 UDP（QUIC），`rg.conf` 用 `block-quic = all-proxy` 只屏蔽走代理的 QUIC。
+- QX 默认丢弃 443 端口 UDP（QUIC），Shadowrocket 两份配置用 `block-quic = all-proxy` 只屏蔽走代理的 QUIC。
 - 设置 → 延迟测试方法选 `CONNECT`，ICMP 测试在部分节点上不准。
 
 ### VPN 自动断开
