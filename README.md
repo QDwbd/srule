@@ -387,7 +387,7 @@ final, proxy
 
 ### manhua.list：漫画广告拦截
 
-12 条 `DOMAIN-SUFFIX` 广告域名（如 `pubadx.one`、`pubfuture-ad.com`、`tsyndicate.com` 等），在 `s.conf`、QX 与两份 Egern 配置里以 `REJECT` 引用。作用是屏蔽漫画站的广告请求，不是漫画站本身的分流（漫画站域名走代理，见 `18comic` 规则）。
+35 条 `DOMAIN-SUFFIX` 广告域名（如 `pubadx.one`、`realsrv.com`、`tsyndicate.com` 等），在 `s.conf`、QX 与两份 Egern 配置里以 `REJECT` 引用。作用是屏蔽漫画站的广告请求，不是漫画站本身的分流（漫画站域名走代理，见 `18comic` 规则）。
 
 ### 小红书去广告：xhs.js / xhs.module / xhs.sgmodule
 
