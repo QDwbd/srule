@@ -100,7 +100,7 @@ Egern 配置内置了 CA 证书（`ca_p12: egern.p12`，密码 `egern`），导�
 srule/
 ├── README.md                 本文件
 ├── s.conf                    Shadowrocket 配置（精简版，83 行）
-├── rg.conf                   Shadowrocket 配置（完整版，271 行，带中文注释）
+├── rg.conf                   Shadowrocket 配置（完整版，309 行，带中文注释）
 ├── xhs.module                小红书去广告模块（Surge / Shadowrocket 用）
 ├── manhua.list               漫画站广告域名（REJECT 用）
 ├── qx/
@@ -170,7 +170,7 @@ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi）
 
 | | s.conf（精简版） | rg.conf（完整版） |
 | --- | --- | --- |
-| 行数 | 83 行 | 271 行 |
+| 行数 | 83 行 | 309 行 |
 | 注释 | 无 | `[Proxy Group]` 与 `[Rule]` 有完整中文注释，适合学习 |
 | 策略组 | 16 个（含 Pixiv） | 15 个（**没有 Pixiv**） |
 | 规则集 | 28 条 RULE-SET | 27 条 RULE-SET（**没有 Pixiv**） |
