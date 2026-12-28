@@ -99,8 +99,8 @@ Egern 配置内置了 CA 证书（`ca_p12: egern.p12`，密码 `egern`），导�
 ```
 srule/
 ├── README.md                 本文件
-├── s.conf                    Shadowrocket 配置（精简版，91 行）
-├── rg.conf                   Shadowrocket 配置（完整版，309 行，带中文注释）
+├── s.conf                    Shadowrocket 配置（精简版，90 行）
+├── rg.conf                   Shadowrocket 配置（完整版，306 行，带中文注释）
 ├── xhs.module                小红书去广告模块（Surge / Shadowrocket 用）
 ├── manhua.list               漫画站广告域名（REJECT 用）
 ├── qx/
@@ -170,7 +170,7 @@ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi）
 
 | | s.conf（精简版） | rg.conf（完整版） |
 | --- | --- | --- |
-| 行数 | 91 行 | 309 行 |
+| 行数 | 90 行 | 306 行 |
 | 注释 | 无 | `[Proxy Group]` 与 `[Rule]` 有完整中文注释，适合学习 |
 | 策略组 | 19 个（含 Pixiv） | 18 个（**没有 Pixiv**） |
 | 规则集 | 29 条 RULE-SET | 26 条 RULE-SET（**没有 Pixiv、漫画、红果**） |
@@ -237,7 +237,7 @@ AI → 漫画广告拦截（REJECT，仅 s.conf / QX / AiMi）
 
 - `g.cn` / `google.cn` → 302 跳转到 `https://www.google.com`（国内版 Google 域名经常被干扰，直接跳国际版）。
 - MITM 主机名只写了 `*.google.cn,*.g.cn`（`rg.conf` 只有 `*.google.cn`），即只对这两个域名解密，其他重写/脚本功能由模块提供。
-- `s.conf` 与 `rg.conf` 的 `[General]` 里都启用了 `block-quic = all-proxy`：只屏蔽走代理的 QUIC（HTTP/3），强制回退 HTTP/2，直连 QUIC 不受影响。不想要就改成 `always-allow`。规则区还留了一条注释掉的旧写法（`AND,((PROTOCOL,UDP),(DST-PORT,443)),REJECT-NO-DROP`），它会连直连 UDP 443 一起屏蔽，不要和 `block-quic` 同时启用。
+- `rg.conf` 里还有一条被注释掉的全局 QUIC 拦截规则（`AND,((PROTOCOL,UDP),(DST-PORT,443)),REJECT-NO-DROP`），默认不启用。HTTP/3（QUIC）走 UDP，部分网络下 UDP 优先级很低、表现很差，屏蔽后可强制回退到 HTTP/2。需要时去掉行首的 `#` 即可启用。
 
 ### 日常操作
 
@@ -462,7 +462,7 @@ final, proxy
 ### 节点延迟很高 / 视频卡顿
 
 - 换节点，或在策略组里给对应服务单独指定节点。
-- QX 默认丢弃 443 端口 UDP（QUIC），Shadowrocket 两份配置用 `block-quic = all-proxy` 只屏蔽走代理的 QUIC。
+- QX 默认丢弃 443 端口 UDP（QUIC），`rg.conf` 里有注释掉的全局 QUIC 拦截规则可按需启用。
 - 设置 → 延迟测试方法选 `CONNECT`，ICMP 测试在部分节点上不准。
 
 ### VPN 自动断开
@@ -1955,7 +1955,7 @@ final, proxy
 >
 > 原因：HTTP/3（QUIC）走 UDP，国内 ISP 与国际出口的 UDP 优先级很低，表现很差
 >
-> 处理：`rg.conf` 已用 `block-quic = all-proxy` 屏蔽走代理的 QUIC、强制回退 HTTP/2；若仍卡顿，想先验证时把全局路由临时切直连或换个节点看是否恢复
+> 处理：取消 `rg.conf` 里全局 QUIC 拦截规则前的注释（`AND,((PROTOCOL,UDP),(DST-PORT,443)),REJECT-NO-DROP`），强制回退 HTTP/2；想先验证时，把全局路由临时切直连或换个节点看是否恢复
 
 ### [全部节点延迟超时](#使用目录)
 
