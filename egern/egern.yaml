@@ -1,4 +1,4 @@
-ipv6: false
+ipv6: true
 http_port: 3080
 socks_port: 3090
 allow_external_connections: false
