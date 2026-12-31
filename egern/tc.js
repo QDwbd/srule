@@ -526,5 +526,6 @@ $done({
     `🌸 公历节日: ${lunar.festival || '无'}\n` +
     `🀄️ 农历节日: ${lunar.lunarFestival || '无'}\n` +
     `🌕 ${tlist[nowlist][0]}: ${today(tnumcount(Number(nowlist)))}\n` +
-    `🌑 ${tlist[Number(nowlist) + 1][0]}: ${tnumcount(Number(nowlist) + 1)}天\n`
+    `🌑 ${tlist[Number(nowlist) + 1][0]}: ${tnumcount(Number(nowlist) + 1)}天\n` +
+    (tnumcount(Number(nowlist)) == "0" ? `🎊 ${tlist[nowlist][2]}\n` : "")
 })
