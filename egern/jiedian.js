@@ -31,7 +31,7 @@ export default async function(ctx) {
 
 
     const res =
-      await ctx.http.get(url);
+      await ctx.http.get(url, {timeout: 5000});
 
 
     const data =
@@ -82,8 +82,8 @@ export default async function(ctx) {
       type:"text",
 
       text:
-      `${flag} 地区：${data.country} ${data.city}\n\n`+
-      `🌐 IP：${data.query}`,
+      `${flag} 地区：${data.country || "未知"} ${data.city || ""}\n\n`+
+      `🌐 IP：${data.query || "未知"}`,
 
       font:{
         size:"title3",
@@ -101,7 +101,7 @@ export default async function(ctx) {
       type:"text",
 
       text:
-      `🖥 运营商：${data.isp}`,
+      `🖥 运营商：${data.isp || "未知"}`,
 
       textColor:"#E5E7EB"
 
@@ -114,7 +114,7 @@ export default async function(ctx) {
       type:"text",
 
       text:
-      `#️⃣ ASN：${data.as}`,
+      `#️⃣ ASN：${data.as || "未知"}`,
 
       textColor:"#E5E7EB"
 
@@ -127,8 +127,8 @@ export default async function(ctx) {
       type:"text",
 
       text:
-      `🕗 时区：${data.timezone}\n`+
-      `📍 坐标：${data.lon}, ${data.lat}`,
+      `🕗 时区：${data.timezone || "未知"}\n`+
+      `📍 坐标：${data.lon ?? "未知"}, ${data.lat ?? "未知"}`,
 
       textColor:"#CBD5E1"
 

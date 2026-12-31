@@ -311,17 +311,17 @@ scriptings:
     name: 汇率
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/huilv.js
     timeout: 20
-    update_interval: 86400
+    update_interval: 3600
 - generic:
     name: 节点信息
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/jiedian.js
     timeout: 20
-    update_interval: 86400
+    update_interval: 3600
 - generic:
     name: 解锁检测
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/jiesuo.js
     timeout: 20
-    update_interval: 86400
+    update_interval: 3600
 mitm:
   ca_p12: egern.p12
   ca_passphrase: egern

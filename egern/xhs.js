@@ -7,10 +7,16 @@
 const $ = new Env('小红书');
 const url = $request.url;
 let rsp_body = $response.body;
-if (!rsp_body) {
-  $done({});
+let obj = null;
+try {
+  obj = JSON.parse(rsp_body || "");
+} catch (e) {
+  obj = null;
 }
-let obj = JSON.parse(rsp_body);
+if (!obj || typeof obj !== "object") {
+  $done({body: rsp_body});
+} else {
+if (!obj.data) obj.data = {};
 
 if (url.includes("/search/banner_list")) {
   obj.data = {};
@@ -436,6 +442,7 @@ if (url.includes("/api/sns/v1/interaction/comment/video/download?")) {
 }
 
 $done({body: JSON.stringify(obj)});
+}
 
 // 小红书画质增强：加载2K分辨率的图片
 function imageEnhance(jsonStr) {

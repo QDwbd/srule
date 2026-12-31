@@ -17,6 +17,10 @@ const res=await ctx.http.get(
 {timeout:5000}
 );
 const data=JSON.parse(await res.text());
+const need=['CNY','EUR','JPY','GBP','HKD','KRW','AUD','CAD','SGD','TRY'];
+if(!data.rates || need.some(k=>typeof data.rates[k]!=='number')){
+return{ok:false};
+}
 return{
 ok:true,
 rates:{USD:1,...data.rates}

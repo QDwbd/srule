@@ -311,7 +311,7 @@ scriptings:
     name: 汇率
     script_url: https://raw.githubusercontent.com/QDwbd/srule/main/egern/huilv.js
     timeout: 20
-    update_interval: 86400
+    update_interval: 3600
 mitm:
   ca_p12: egern.p12
   ca_passphrase: egern

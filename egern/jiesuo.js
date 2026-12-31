@@ -112,9 +112,18 @@ export default async function(ctx) {
     ).catch(()=>null);
 
 
-    return {
-      code:res?'OK':'ERR'
-    };
+    if(!res){
+      return { code:'ERR' };
+    }
+    const status = res.status || res.statusCode || 0;
+    if(status >= 400){
+      return { code:'ERR' };
+    }
+    const body = await res.text().catch(()=>'');
+    if(/not available in your (country|region)|unsupported_country|isn't available in your/i.test(body)){
+      return { code:'ERR' };
+    }
+    return { code:'OK' };
 
   }
 
