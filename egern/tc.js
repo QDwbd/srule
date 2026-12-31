@@ -34,7 +34,7 @@ function today(day) {
   }
 }
 function datenotice() {
-  if ($persistentStore.read("timecardpushed") != tlist[nowlist][1] && tnow.getHours() >= 6) {
+  if ($persistentStore.read("timecardpushed") != tlist[nowlist][1]) {
     $persistentStore.write(tlist[nowlist][1], "timecardpushed");
     $notification.post("🎉今天是"+tlist[nowlist][1] + "日 " + tlist[nowlist][0],"", tlist[nowlist][2])
   } else if ($persistentStore.read("timecardpushed") == tlist[nowlist][1]) {
